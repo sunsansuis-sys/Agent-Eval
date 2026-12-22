@@ -1,0 +1,35 @@
+.ext { color:var(--text); font-size:14px; min-width:0; overflow-wrap:anywhere }
+.ext section { margin:0 0 20px; padding:24px }
+.ext .toolbar,.ext-row,.ext-actions,.ext-item {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ext .toolbar h2,.ext h2 {margin:0;color:var(--ink)}
+.ext .toolbar {margin:0 0 12px}
+.ext .ext-actions {margin:12px 0}
+.ext .text-button {margin:0}
+.ext .toolbar .ext-actions {margin:0}
+.ext .ext-box {margin:16px 0;padding:16px 18px;border:1px solid var(--line);background:var(--sub);border-radius:12px;line-height:1.65}
+.ext .ext-row {align-items:end;gap:16px}
+.ext .ext-row label:not(.check) {flex:1 1 170px; min-width:0;margin:0}
+.ext .ext-row label.ext-small {flex:0 1 116px}
+.ext .ext-row label.check {margin:0 0 10px}
+.ext-row button {min-height:40px}
+.ext .ext-cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.ext label {margin:12px 0;min-width:0}
+.ext textarea {font:inherit;resize:vertical;line-height:1.6}
+.ext-item {padding:16px 0;border-top:1px solid var(--line)}
+.ext-item>div {flex:1 1 260px;min-width:0}
+.ext-item small,.ext td small {display:block;color:var(--muted);margin-top:6px;font-size:13px;white-space:pre-wrap}
+.ext-item p {margin:6px 0 0}
+.ext code,.ext-pill {background:var(--tint);color:var(--accent);border-radius:7px;padding:4px 8px;font-size:13px}
+.ext .ext-scroll {overflow:auto;max-height:425px}
+.ext .ext-scroll th {position:sticky;top:0;background:var(--sub);z-index:1}
+.ext table td,.ext table th {padding:12px;text-align:left;white-space:normal}
+.ext td details,.ext .ext-box details {margin:0;padding:0;background:none;border:0;box-shadow:none}
+.ext .ext-answer {white-space:pre-wrap;max-height:260px;overflow:auto}
+.ext .ext-ok {color:var(--ok)}
+.ext .ext-warn {color:var(--danger,#cb5422)}
+.ext .notice,.ext .error {margin:12px 0}
+@media (max-width:780px) {
+ .ext section {padding:16px}
+ .ext .ext-cols {grid-template-columns:minmax(0,1fr)}
+ .ext .ext-scroll table {min-width:530px}
+}

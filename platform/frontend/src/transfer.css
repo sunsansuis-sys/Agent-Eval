@@ -1,0 +1,54 @@
+.transfer {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.transfer > * { min-width: 0; }
+.transfer .toolbar { flex-wrap: wrap; gap: 12px; margin: 0; }
+.transfer .toolbar select { width: auto; min-width: 110px; }
+.transfer h2 { margin: 6px 0; }
+.transfer .panel { min-width: 0; margin: 0; }
+.transfer-arm { margin-top: 22px; font-size: 13px; }
+.transfer-arm > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.transfer-track {
+  height: 9px;
+  margin: 9px 0;
+  background: var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.transfer-track i { display: block; height: 100%; background: var(--accent); }
+.transfer-arm:first-of-type .transfer-track i { background: var(--muted); }
+.transfer-arm:last-child .transfer-track i { background: #138876; }
+.transfer-effect {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  font-size: 13px;
+}
+.transfer-scroll { overflow-x: auto; }
+.transfer table { width: 100%; font-size: 13px; }
+.transfer table td, .transfer table th { padding: 11px; text-align: center; }
+.transfer table td:first-child, .transfer table th:first-child { text-align: left; white-space: nowrap; }
+.transfer table th { min-width: 110px; }
+.transfer table a { color: var(--accent); }
+.transfer-pass, .transfer-fail {
+  display: inline-block;
+  min-width: 60px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  white-space: nowrap;
+  background: #c67a401c;
+  color: var(--text);
+}
+.transfer-pass { background: #1388761f; color: var(--ink); font-weight: 600; }
+@media (max-width: 850px) {
+  .transfer .grid2, .transfer-effect { grid-template-columns: minmax(0, 1fr); }
+}

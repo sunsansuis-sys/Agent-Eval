@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agent_eval
+      POSTGRES_USER: agent_eval
+      POSTGRES_PASSWORD: ${EVAL_POSTGRES_PASSWORD:?Set EVAL_POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - eval_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent_eval -d agent_eval"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  eval_pgdata:

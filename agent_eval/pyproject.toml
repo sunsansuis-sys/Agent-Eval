@@ -1,0 +1,31 @@
+[project]
+name = "agent_eval"
+version = "1.0.0"
+description = "Agent evaluation framework for benchmarking AI agents in real-world personal assistant scenarios"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "openai>=1.0",
+    "httpx>=0.27",
+    "tiktoken==0.12.0",
+]
+
+[project.optional-dependencies]
+mock = ["psutil>=7.2.2", "fastapi>=0.115", "uvicorn>=0.30", "pypdf", "trafilatura>=1.8", "requests>=2.28"]
+web = ["trafilatura>=1.8", "requests>=2.28"]
+sandbox = ["docker>=7.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent_eval = "agent_eval.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"agent_eval.harness" = ["*.tiktoken.gz"]

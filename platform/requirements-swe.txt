@@ -1,0 +1,3 @@
+# Only needed to rebuild repository snapshots from the upstream Parquet file.
+duckdb==1.4.3
+

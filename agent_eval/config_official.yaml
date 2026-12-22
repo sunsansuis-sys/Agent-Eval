@@ -1,0 +1,23 @@
+# Loaded by the root agent-eval.ps1 launcher. Values come from root .env.
+# Default intended for text/business tasks; choose suitable models for visual tasks.
+model:
+  api_key: ${DASHSCOPE_API_KEY}
+  base_url: ${QWEN_BASE_URL}
+  model_id: ${QWEN_MODEL}
+  context_window: 32768
+
+judge:
+  api_key: ${DEEPSEEK_API_KEY}
+  base_url: ${DEEPSEEK_BASE_URL}
+  model_id: ${DEEPSEEK_MODEL}
+  enabled: true
+
+defaults:
+  trace_dir: traces
+  tasks_dir: tasks
+
+# Multi-turn tasks use Qwen to simulate the user as well.
+user_agent_model:
+  api_key: ${DASHSCOPE_API_KEY}
+  base_url: ${QWEN_BASE_URL}
+  model_id: ${QWEN_MODEL}

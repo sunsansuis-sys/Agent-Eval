@@ -1,0 +1,64 @@
+.qa {
+  font-size:14px;
+  color:var(--text);
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.65;
+}
+.qa .qa-panel,.qa section {margin:0 0 18px}
+.qa h2 {font-size:17px;margin:0;color:var(--ink)}
+.qa .qa-title,.qa .qa-controls,.qa .qa-chips {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.qa .qa-title {gap:10px 14px}
+.qa .qa-title strong {font-size:15px;color:var(--ink)}
+.qa .qa-right {margin-left:auto}
+.qa a,.qa .text-button {color:var(--accent);font-size:13px;font-weight:600;text-decoration:none}
+.qa a:hover,.qa .text-button:hover {text-decoration:underline}
+.qa .qa-controls {align-items:flex-end;gap:12px 20px}
+.qa .qa-controls label {margin:0;min-width:0}
+.qa .qa-controls .qa-wide {flex:1 1 270px}
+.qa .qa-controls .text-button {margin:0;padding:2px 0}
+.qa p {margin:10px 0;white-space:pre-wrap}
+.qa small {font-size:12px;color:var(--muted)}
+.qa .qa-chips {gap:7px;margin-top:16px}
+.qa .qa-chips button {font-size:13px;padding:6px 12px;background:var(--panel);font-weight:500}
+.qa .qa-chips button[aria-pressed=true] {color:var(--accent);border-color:var(--border);background:var(--tint);font-weight:600}
+.qa .qa-card {margin-top:18px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:18px 20px}
+.qa .qa-card>.qa-controls {margin:12px 0 0}
+.qa .qa-pill {display:inline-flex;font-size:12px;line-height:1.5;border-radius:7px;background:var(--sub);color:var(--text);padding:4px 9px;font-weight:600}
+.qa .qa-pending,.qa .qa-environment,.qa .qa-grader {color:#995310;background:#fff3d9}
+.qa .qa-confirmed,.qa .qa-label,.qa .qa-data,.qa .qa-question,.qa .qa-rubric {color:#a93851;background:#fff0f3}
+.qa .qa-model,.qa .qa-tool {background:var(--tint);color:var(--accent)}
+.qa .qa-cleared {color:#086952;background:#dff9ee}
+[data-theme=dark] .qa :is(.qa-confirmed,.qa-label,.qa-data,.qa-question,.qa-rubric) {color:#ffacbd;background:#462533}
+[data-theme=dark] .qa :is(.qa-pending,.qa-environment,.qa-grader) {color:#ffda9a;background:#47341b}
+[data-theme=dark] .qa .qa-cleared {color:#83edcf;background:#123c34}
+.qa .qa-tip {font-size:13px;color:var(--text);background:var(--sub);border-radius:8px;padding:9px 13px;white-space:pre-wrap}
+.qa .qa-tip b {margin-right:8px;color:var(--ink)}
+.qa .qa-editor,.qa .qa-proof {padding:16px 0 0;border-top:1px solid var(--line);margin-top:14px}
+.qa .qa-editor textarea {font:inherit;resize:vertical}
+.qa .qa-editor small {display:block;margin-top:10px}
+.qa .qa-editor .qa-controls label {flex:1 1 180px}
+.qa .qa-card details {margin:12px 0 0;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 0;background:none}
+.qa .qa-card summary {color:var(--accent);font-size:13px}
+.qa .qa-card pre {border-radius:8px;white-space:pre-wrap;word-break:break-word;color:var(--ink);background:var(--sub);padding:11px 14px;max-height:240px;overflow:auto;margin:6px 0;font-size:13px}
+.qa .qa-history article {border-left:2px solid var(--border);padding:0 0 0 14px;margin:12px 0}
+.qa .qa-history p {margin:3px 0}
+#trial-detail {scroll-margin-top:14px}
+.qa .qa-scores {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0 10px}
+.qa .qa-scores>div {padding:14px 18px;background:var(--sub);border-radius:12px}
+.qa .qa-scores>div:nth-child(2) {background:var(--tint)}
+.qa .qa-scores strong {display:block;color:var(--ink);font-size:24px;font-variant-numeric:tabular-nums}
+.qa .qa-scores>div:nth-child(2) strong {color:var(--accent)}
+.qa .qa-audit {margin:16px 0 5px;padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
+.qa .qa-audit summary {color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+.qa .qa-checkrow {border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px;font-size:13px}
+.qa.qa-checks {max-height:380px;overflow:auto;padding:16px;background:var(--sub);border-radius:12px;margin:12px 0}
+.qa .qa-check {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px}
+.qa .qa-check>span:last-child {flex:1 1 245px}
+@media(max-width:780px){
+  .qa .qa-card {padding:14px}
+  .qa .qa-title .qa-right {margin-left:0}
+  .qa .qa-controls .qa-wide {flex-basis:100%}
+  .qa .qa-title {gap:8px}
+  .qa .qa-title strong {font-size:14px}
+}

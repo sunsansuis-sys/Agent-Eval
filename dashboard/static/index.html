@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agent Eval · 评测工作台</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"><img alt="" src="/static/mark.svg" />Agent Eval</a>
+        <nav>
+          <button class="nav active" data-view="console"><i data-icon="console"></i>评测工作台</button
+          ><button class="nav" data-view="history">
+            <i data-icon="history"></i>运行历史 <b id="history-count">0</b>
+          </button>
+        </nav>
+        <div class="connection">
+          <span class="dot" id="connection-dot"></span><span id="connection-text">连接中</span>
+        </div>
+        <button class="tool" id="refresh" aria-label="刷新状态" title="刷新状态">
+          <i data-icon="refresh"></i>
+        </button>
+        <button class="tool" id="theme" aria-label="切换明暗主题" title="切换明暗主题"></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="platform-links">
+        <div>
+          <strong>这里是单任务控制台</strong>
+          <small>多模型对比和上下文评测在评测中台。若无法打开，请双击 start-all.cmd 并等待中台启动。</small>
+        </div>
+        <a href="http://127.0.0.1:8766/#lab">Harness 实验室 ↗</a>
+        <a href="http://127.0.0.1:8766/#context">上下文工程评测 ↗</a>
+      </div>
+      <section class="field banner">
+        <canvas aria-hidden="true"></canvas>
+        <div class="headline">
+          <h1 id="page-title">评测工作台</h1>
+          <span class="status"><span class="dot"></span><span id="run-status">空闲</span></span>
+        </div>
+        <div class="pipeline">
+          <div>
+            <i data-icon="models"></i>被测模型 <strong id="model">—</strong><span id="model-status"></span>
+          </div>
+          <i data-icon="arrow"></i>
+          <div>
+            <i data-icon="judge"></i>评分模型 <strong id="judge">—</strong><span id="judge-status"></span>
+          </div>
+        </div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <div id="console-view" class="console-grid">
+        <section class="panel task-panel">
+          <div class="panel-title">
+            <h2><i data-icon="tasks"></i>任务库 <span id="total" class="pill">—</span></h2>
+            <label class="ready-only"><input id="ready-only" type="checkbox" />仅看素材齐全</label>
+          </div>
+          <div class="search-wrap">
+            <i data-icon="search"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="搜索任务名称、ID 或场景"
+              aria-label="搜索任务"
+            /><kbd>/</kbd>
+          </div>
+          <div class="filters" role="group" aria-label="任务类别">
+            <button class="filter active" data-filter="all">全部</button
+            ><button class="filter" data-filter="general">通用</button
+            ><button class="filter" data-filter="multimodal">多模态</button
+            ><button class="filter" data-filter="multi_turn">多轮对话</button>
+          </div>
+          <div id="task-list" class="task-list" aria-label="任务列表">
+            <div class="empty">正在加载任务…</div>
+          </div>
+          <div class="list-footer">
+            <span id="task-count" aria-live="polite"></span><button id="reset">重置筛选</button>
+          </div>
+        </section>
+        <div class="right-col">
+          <section class="panel setup">
+            <div class="panel-title">
+              <h2><i data-icon="tune"></i>评测配置</h2>
+              <button id="copy" class="tool" title="复制任务说明" aria-label="复制任务说明" disabled>
+                <i data-icon="copy"></i>
+              </button>
+            </div>
+            <div id="selected"><div class="empty">选择任务，查看任务说明。</div></div>
+            <div class="run-options">
+              <div>
+                每题运行次数
+                <div class="trials" role="group" aria-label="每题运行次数">
+                  <button aria-pressed="true">1 次</button><button aria-pressed="false">2 次</button
+                  ><button aria-pressed="false">3 次</button>
+                </div>
+              </div>
+              <label class="toggle-label"
+                ><span>Docker 隔离运行<small>文件处理与多模态任务需启用</small></span
+                ><input id="sandbox" type="checkbox" role="switch"
+              /></label>
+            </div>
+            <div class="launch-row">
+              <span><i data-icon="alert"></i>运行将调用模型 API 并产生费用</span
+              ><button id="start" class="primary" disabled><i data-icon="run"></i>开始评测</button>
+            </div>
+          </section>
+          <section class="panel execution" id="execution">
+            <div class="panel-title">
+              <div class="tab-bar">
+                <button class="tab active" data-tab="log"><i data-icon="terminal"></i>运行日志</button
+                ><button class="tab" data-tab="results"><i data-icon="compare"></i>评分结果</button
+                ><button class="tab" data-tab="trace"><i data-icon="trace"></i>执行步骤</button
+                ><button class="tab" data-tab="monitor"><i data-icon="system"></i>性能监测</button>
+              </div>
+              <button class="tool" id="expand" aria-label="展开运行面板" title="展开运行面板">
+                <i data-icon="expand"></i>
+              </button>
+            </div>
+            <div class="execution-meta">
+              <span id="execution-name">等待启动评测</span
+              ><span id="execution-state" class="pill">未启动</span
+              ><button id="stop" class="danger" hidden>停止评测</button>
+            </div>
+            <div id="log-tab" class="tab-content">
+              <div class="terminal-top">
+                <span><i></i><i></i><i></i> OUTPUT</span
+                ><label><input id="autoscroll" type="checkbox" checked /> 跟随日志</label>
+              </div>
+              <pre id="log" tabindex="0">尚无运行日志。选择一个任务，点击「开始评测」。</pre>
+            </div>
+            <div id="results-tab" class="tab-content" hidden>
+              <div id="results" class="empty">评分完成后，结果将显示在这里。</div>
+            </div>
+            <div id="monitor-tab" class="tab-content" hidden>
+              <div id="monitor" class="empty">运行后显示监测数据。</div>
+            </div>
+            <div id="trace-tab" class="tab-content" hidden>
+              <div id="trace" class="empty">运行后可查看最近 150 条对话与工具调用。</div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="history-view" hidden>
+        <div class="panel">
+          <div class="panel-title">
+            <h2><i data-icon="history"></i>工作台运行记录</h2>
+            <span class="pill">保存在本机</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>任务 / 运行时间</th>
+                  <th>被测模型</th>
+                  <th>试验</th>
+                  <th>执行状态</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel archive-panel">
+          <div class="panel-title">
+            <h2><i data-icon="terminal"></i>命令行结果</h2>
+            <span class="pill">最近 50 份执行记录 · 只读</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>任务 / 执行记录</th>
+                  <th>模型</th>
+                  <th>综合评分</th>
+                  <th>判定</th>
+                </tr>
+              </thead>
+              <tbody id="archive"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

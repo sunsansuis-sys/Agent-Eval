@@ -1,0 +1,25 @@
+.terms-trigger { white-space: nowrap; }
+.terms-dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 18px;
+  width: min(680px, 94vw);
+  max-width: 94vw;
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 20px 80px #05072040;
+}
+.terms-dialog::backdrop { background: #0e163b66; }
+.terms-top { padding: 20px 22px 15px; border-bottom: 1px solid var(--line); }
+.terms-top .toolbar { margin: 0 0 14px; }
+.terms-top h2 { margin: 0; }
+.terms-list { height: min(560px, 60dvh); padding: 0 22px 14px; overflow: auto; overscroll-behavior: contain; }
+.terms-list h3 { margin: 22px 0 10px; font-size: 14px; color: var(--accent); }
+.terms-list dl, .lab .purchase-guide dl { display: block; margin: 0; }
+.terms-list dt, .lab .purchase-guide dt { color: var(--ink); font-size: 14px; font-weight: 650; margin: 12px 0 3px; }
+.terms-list dd, .lab .purchase-guide dd { font-size: 14px; color: var(--text); margin: 0 0 12px; line-height: 1.75; }
+.lab .purchase-guide { margin: 14px 0; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--tint); }
+.lab .purchase-guide summary { font-weight: 600; cursor: pointer; color: var(--ink); }
+.lab .purchase-guide p { line-height: 1.7; }
+@media (max-width: 600px) { main > header { flex-wrap: wrap; } }

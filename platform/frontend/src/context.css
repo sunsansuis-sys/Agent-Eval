@@ -1,0 +1,288 @@
+.ctx-chart {
+  margin: 24px 18px 16px 45px;
+  font-size: 13px;
+}
+.ctx-axis {
+  position: relative;
+  height: 142px;
+  margin-bottom: 12px;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 50%;
+  border-bottom: 1px solid var(--line);
+}
+.ctx-axis > span {
+  position: absolute;
+  transform: translate(-115%, -50%);
+  color: var(--muted);
+  font-size: 12px;
+}
+.ctx-axis svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.lab .ctx-axis button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--panel);
+  background: var(--muted);
+  box-shadow: none;
+}
+.lab .ctx-axis button[data-efficient='true'] {
+  background: var(--accent);
+}
+.lab .ctx-axis button[aria-pressed='true'] {
+  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  z-index: 2;
+}
+.ctx-chart .ctx-strip:last-child {
+  margin: 10px 0 0 -44px;
+  padding: 10px 14px;
+  background: var(--sub);
+  border-radius: 9px;
+}
+.lab .catalog-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+}
+.lab .ctx-lab {
+  background: linear-gradient(110deg, var(--panel) 60%, color-mix(in srgb, var(--accent) 6%, var(--panel)));
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.ctx-strip,
+.ctx-types {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.ctx-types {
+  justify-content: flex-start;
+}
+.ctx-types span {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--sub);
+}
+.ctx-lab h3 {
+  font-size: 21px;
+  margin: 6px 0 0;
+}
+.ctx-lab p,
+.ctx-front p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ctx-lab small,
+.ctx-settings small,
+.ctx-proof small {
+  display: block;
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 12px;
+}
+.lab .ctx-kicker {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.ctx-demo {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ctx-demo summary,
+.ctx-proof summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.ctx-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 20px;
+}
+.ctx-head,
+.lab button.ctx-arm {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  width: 100%;
+  align-items: center;
+  font-size: 13px;
+  padding: 10px 12px;
+  text-align: left;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.lab button.ctx-arm {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font-weight: 400;
+  border: 1px solid transparent;
+  margin: 2px 0;
+}
+.lab button.ctx-arm[aria-pressed='true'],
+.lab button.ctx-arm:hover {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.ctx-lab .ctx-strip select {
+  width: auto;
+  min-height: 32px;
+  font-size: 12px;
+}
+.ctx-head small:last-child,
+.ctx-arm span:last-child {
+  text-align: right;
+}
+.ctx-split small + .ctx-strip {
+  margin: 16px 0 6px;
+}
+.ctx-heat,
+.ctx-diff {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 1.2fr);
+  font-size: 13px;
+  gap: 4px;
+  margin: 12px 0;
+}
+.ctx-heat > * {
+  padding: 6px;
+  text-align: center;
+  border-radius: 6px;
+}
+.ctx-inspect {
+  background: var(--panel);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  min-width: 0;
+}
+.ctx-proof {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin-top: 12px;
+}
+.ctx-flow {
+  margin: 15px 0 5px;
+  max-height: 215px;
+  overflow: auto;
+}
+.ctx-event {
+  display: grid;
+  grid-template-columns: 76px minmax(30px, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  margin: 7px 0;
+}
+.ctx-event span {
+  position: relative;
+  height: 9px;
+}
+.ctx-event i,
+.ctx-event b {
+  position: absolute;
+  display: block;
+  height: 9px;
+  border-radius: 3px;
+  left: 0;
+  top: 0;
+  background: var(--line);
+}
+.ctx-event b {
+  background: var(--accent);
+}
+.ctx-diff > * {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.ctx-diff [data-ok='false'] {
+  color: #d84b43;
+  font-weight: 600;
+}
+.ctx-counter {
+  margin-top: 20px;
+  padding: 13px;
+  background: var(--sub);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.ctx-counter .ctx-strip {
+  margin-top: 8px;
+}
+.ctx-config {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.ctx-driver {
+  margin: 12px 0;
+}
+.ctx-driver .adv-options {
+  margin: 12px 0;
+}
+.ctx-front table {
+  min-width: 550px;
+}
+.ctx-front .probe-meter {
+  height: 5px;
+  background: var(--line);
+  margin-top: 6px;
+}
+.ctx-front .probe-meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+@media (max-width: 1000px) {
+  .ctx-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .lab .ctx-lab {
+    padding: 14px;
+  }
+  .ctx-inspect {
+    padding: 10px;
+  }
+  .ctx-head,
+  .lab button.ctx-arm {
+    font-size: 12px;
+    gap: 3px;
+    padding: 9px 4px;
+  }
+  .ctx-diff,
+  .ctx-heat,
+  .ctx-proof small {
+    font-size: 11px;
+  }
+  .ctx-heat > * {
+    padding: 4px;
+  }
+  .ctx-event {
+    grid-template-columns: 64px minmax(10px, 1fr) auto;
+    gap: 4px;
+  }
+  .ctx-lab > .ctx-strip button {
+    width: 100%;
+  }
+}

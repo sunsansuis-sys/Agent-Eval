@@ -1,0 +1,86 @@
+.diagnostics,
+.m5-gates,
+.fork-box fieldset {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.diagnostics .grid2 {
+  margin-top: 14px;
+}
+.diagnoses > div {
+  padding: 15px;
+  background: var(--sub);
+  border-radius: 12px;
+  border-top: 3px solid var(--muted);
+}
+.diagnoses > div + div {
+  border-color: var(--accent);
+}
+.fork-box > button,
+.fork-box label,
+.gate-editor .grid2 {
+  margin-top: 12px;
+}
+.fork-box select,
+.diagnostics select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.align-list {
+  max-height: 490px;
+  overflow: auto;
+}
+.align-list > div,
+.gate-result > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  align-items: center;
+  padding: 11px;
+  font-size: 13px;
+}
+.align-list > div > span:last-child {
+  text-align: right;
+}
+.align-list .first {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.align-list em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gate-result > div {
+  grid-template-columns: minmax(0, 1fr) auto 65px;
+}
+.gate-result {
+  margin: 12px 0;
+}
+.gate-result .mark {
+  color: #13856f;
+  text-align: right;
+}
+.gate-result .fail,
+.gate-result .missing {
+  color: #c25a35;
+}
+@media (max-width: 700px) {
+  .diagnostics,
+  .fork-box fieldset,
+  .m5-gates {
+    padding: 10px;
+  }
+  .align-list > div {
+    padding: 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+}

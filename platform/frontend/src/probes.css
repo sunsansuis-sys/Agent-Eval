@@ -1,0 +1,315 @@
+.probe-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.coding-sample {
+  margin: 0 0 16px;
+  padding: 15px 20px;
+}
+.lab .swe-hub {
+  margin: 0 0 16px;
+  padding: 22px;
+  background: linear-gradient(115deg, var(--panel) 55%, color-mix(in srgb, var(--accent) 6%, var(--panel)));
+}
+.swe-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.swe-intro h3 {
+  font-size: 20px;
+  margin: 6px 0;
+}
+.swe-intro p,
+.issue-list p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0;
+  color: var(--muted);
+}
+.swe-intro small {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.issue-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.issue-list summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+}
+.issue-list .coding-switch {
+  margin: 14px 0;
+}
+.issue-table {
+  margin-bottom: 12px;
+}
+.issue-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 125px 125px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.issue-row small {
+  display: block;
+  margin: 5px 0;
+  color: var(--muted);
+}
+.issue-row > div:first-child small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+.issue-row a {
+  text-underline-offset: 3px;
+}
+.issue-row > div:nth-child(2) b {
+  color: #0b9473;
+}
+.issue-row a,
+.code-evidence a {
+  color: var(--accent);
+}
+.issue-row b {
+  font:
+    600 15px ui-monospace,
+    monospace;
+}
+@media (max-width: 720px) {
+  .issue-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .issue-row > div:first-child {
+    grid-column: 1/-1;
+  }
+  .lab .swe-hub {
+    padding: 14px;
+  }
+}
+.coding-sample summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--accent);
+}
+.coding-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.coding-sample code {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 0 8px 0 2px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-radius: 5px;
+}
+.coding-sample p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.coding-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.coding-pair section {
+  min-width: 0;
+}
+.coding-pair h4 {
+  margin: 0 0 8px;
+}
+@media (max-width: 980px) {
+  .coding-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.probe-cards article {
+  --probe: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: linear-gradient(210deg, color-mix(in srgb, var(--probe) 9%, var(--panel)), var(--panel) 64%);
+}
+.probe-cards article:nth-child(2) {
+  --probe: #cd7340;
+}
+.probe-cards article:nth-child(3) {
+  --probe: #8870de;
+}
+.probe-cards article:nth-child(4) {
+  --probe: #2681db;
+}
+@media (max-width: 1320px) {
+  .probe-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.code-issues {
+  columns: 3 220px;
+  padding-left: 24px;
+  font-size: 13px;
+  line-height: 2;
+}
+.code-evidence {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.code-evidence summary,
+.callout details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.code-verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.code-verdicts div {
+  padding: 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.code-verdicts b {
+  display: block;
+  font:
+    600 16px ui-monospace,
+    monospace;
+  margin-top: 4px;
+}
+.code-verdicts [data-status='ok'] b {
+  color: var(--accent);
+}
+.code-verdicts [data-status='fail'] b {
+  color: #de6844;
+}
+.lab .code-evidence pre {
+  max-height: 280px;
+  overflow: auto;
+  background: #121d30;
+  color: #deebfb;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.65 Consolas,
+    monospace;
+}
+.code-evidence pre span[data-mark='+'] {
+  color: #75e5ba;
+}
+.code-evidence pre span[data-mark='-'] {
+  color: #ffa898;
+}
+.code-evidence pre span[data-mark='@'] {
+  color: #7cb8fc;
+}
+.probe-cards article > div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font:
+    600 12px ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+.probe-cards svg {
+  color: var(--probe);
+}
+.probe-cards article h3 {
+  font-size: 18px;
+  margin: 6px 0;
+}
+.probe-cards strong {
+  font-size: 13px;
+}
+.probe-cards p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 10px 0 16px;
+  color: var(--muted);
+}
+.probe-cards button {
+  margin-top: auto;
+  width: 100%;
+}
+.lab .probe-results table,
+.lab .probe-results + .matrix > .table-wrap > table {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+.probe-results td {
+  width: 33%;
+  font-variant-numeric: tabular-nums;
+}
+.probe-results td small {
+  display: inline;
+  margin-left: 6px;
+}
+.probe-meter {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  margin-top: 6px;
+  overflow: hidden;
+}
+.probe-meter i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+}
+.probe-results td:nth-child(2) i {
+  background: var(--muted);
+}
+@media (max-width: 980px) {
+  .lab .probe-results :is(td, th),
+  .lab .probe-results + .matrix > .table-wrap :is(td, th) {
+    padding: 10px 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+  .probe-results td small {
+    display: block;
+    margin: 2px 0;
+  }
+  .lab .probe-results + .matrix .heat {
+    min-width: 0;
+    padding: 8px 5px;
+  }
+  .lab .probe-results + .matrix .heat strong {
+    font-size: 17px;
+  }
+  .lab .probe-results + .matrix .back {
+    white-space: normal;
+  }
+  .probe-cards {
+    grid-template-columns: 1fr;
+  }
+  .probe-cards article h3 {
+    margin-top: -8px;
+  }
+}
