@@ -1,4 +1,4 @@
-"""Startup preflight for start-all.ps1. Never create or replace a database."""
+"""Database startup preflight. Never create or replace a database."""
 import json
 import os
 from pathlib import Path
@@ -59,7 +59,7 @@ def ensure_engine():
             print("[Docker] 引擎已就绪。", flush=True)
             return
         time.sleep(3)
-    raise RuntimeError("Docker Desktop 启动超时，请查看其启动提示和 WSL 状态，再双击 start-all.cmd。")
+    raise RuntimeError("Docker Desktop 启动超时，请查看其启动提示和 WSL 状态后重试。")
 
 
 def project_container(info):
