@@ -1,4 +1,4 @@
-# Loaded by the root agent-eval.ps1 launcher. Values come from root .env.
+# Set the referenced environment variables before running the evaluation.
 # Default intended for text/business tasks; choose suitable models for visual tasks.
 model:
   api_key: ${DASHSCOPE_API_KEY}

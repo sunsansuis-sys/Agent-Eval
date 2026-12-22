@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-17-peak-v1",
+  "currency": "USD",
+  "basis": "每百万 Token，峰时、输入全部按缓存未命中估算",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "rates": {
+    "deepseek-flash": {
+      "input": 0.3,
+      "output": 1.2
+    },
+    "deepseek-v4-pro": {
+      "input": 1.32,
+      "output": 3.96
+    }
+  }
+}

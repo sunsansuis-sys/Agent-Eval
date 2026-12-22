@@ -1,0 +1,8 @@
+{
+  "T105zh_job_failure_triage":"定时任务故障与工单关联，核验故障证据与禁止关单约束",
+  "T107zh_ticket_routing":"工单路由，检查多步执行与状态更新",
+  "T109zh_complaint_investigation":"客诉调查，核对多系统审计记录",
+  "T111zh_expense_email_check":"报销邮件核对，检查长工具输出和交叉验证",
+  "T113zh_meeting_preparation":"会议准备，检查跨轮信息保留",
+  "T131zh_order_profit_analysis":"订单利润分析，核对 CRM、库存、退款记录"
+}

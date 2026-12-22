@@ -1,0 +1,26 @@
+{
+  "P401": {
+    "name": "紧急补货",
+    "split": "discovery"
+  },
+  "P402": {
+    "name": "跨区备货",
+    "split": "discovery"
+  },
+  "P403": {
+    "name": "短交期补货",
+    "split": "holdout"
+  },
+  "P404": {
+    "name": "整箱拼单",
+    "split": "holdout"
+  },
+  "P405": {
+    "name": "多仓备货",
+    "split": "holdout"
+  },
+  "P406": {
+    "name": "免运费组合",
+    "split": "holdout"
+  }
+}
