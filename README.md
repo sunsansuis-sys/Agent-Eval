@@ -110,5 +110,3 @@ python -m eval_platform.manage scheduler
 - [eval_platform](eval_platform/) 提供平台 API、调度、实验管理和质量复核。
 - [platform/frontend](platform/frontend/) 和 [platform/tests](platform/tests/) 分别包含中台前端与测试。
 - [dashboard](dashboard/) 是独立的单任务控制台，默认端口为 8765。
-
-公开仓库未包含完整题库、任务素材、私有配置、历史执行轨迹或实验数据库。新环境不会自动出现历史批次。要运行依赖原始题库的任务，请先补齐对应的 `agent_eval/tasks/<任务目录>/task.yaml`、评分器和素材，再执行 `python -m eval_platform.manage sync`。根目录的 [verify-deployment.py](verify-deployment.py) 用于具备配套任务数据的环境。
